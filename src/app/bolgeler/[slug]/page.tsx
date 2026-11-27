@@ -61,7 +61,7 @@ export default async function BolgeDetayPage({
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Anasayfa', path: '/' },
-    { name: 'Hizmet Bölgelerimiz', path: '/satis-noktalari' },
+    { name: 'Avrupa Yakası Hizmet Bölgeleri', path: '/satis-noktalari' },
     { name: district.footerLabel, path: `/bolgeler/${district.slug}` },
   ]);
 
@@ -72,14 +72,14 @@ export default async function BolgeDetayPage({
     type: 'WebPage',
   });
 
-  const localBusinessSchema = {
+  const homeAndConstructionSchema = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_CONFIG.siteUrl}/bolgeler/${district.slug}#localbusiness`,
-    name: `${SITE_CONFIG.brandName} — ${district.districtName} Cam Balkon & Mimari Sistemler`,
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': `${SITE_CONFIG.siteUrl}/bolgeler/${district.slug}#business`,
+    name: `${SITE_CONFIG.brandName} — ${district.districtName} Cam Balkon, Pimapen & Mimari Sistemler`,
     url: `${SITE_CONFIG.siteUrl}/bolgeler/${district.slug}`,
     telephone: SITE_CONFIG.phoneRaw,
-    email: 'iletisim@celikpen.com.tr',
+    email: 'iletisim@celikpen.com',
     image: `${SITE_CONFIG.siteUrl}${district.heroImage}`,
     priceRange: '₺₺',
     hasMap: EXACT_GOOGLE_MAPS_URL,
@@ -106,6 +106,19 @@ export default async function BolgeDetayPage({
         name: `${nb}, ${district.districtName}, İstanbul`,
       })),
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${district.districtName} 2026 Cam Balkon, PVC, Alüminyum & Duşakabin Hizmetleri`,
+      itemListElement: district.serviceBlocks.map((block) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: block.heading,
+          description: block.summary,
+          url: `${SITE_CONFIG.siteUrl}/hizmetlerimiz/${block.slug}`,
+        },
+      })),
+    },
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.9',
@@ -134,7 +147,7 @@ export default async function BolgeDetayPage({
     <main className="bg-[#F8FAFC] pb-20">
       <JsonLd data={webPageSchema} id={`bolge-${district.slug}-webpage`} />
       <JsonLd data={breadcrumbSchema} id={`bolge-${district.slug}-breadcrumb`} />
-      <JsonLd data={localBusinessSchema} id={`bolge-${district.slug}-localbusiness`} />
+      <JsonLd data={homeAndConstructionSchema} id={`bolge-${district.slug}-business`} />
       <JsonLd data={faqSchema} id={`bolge-${district.slug}-faq`} />
 
       {/* ==================== #1E3A8A HERO ==================== */}
@@ -164,12 +177,12 @@ export default async function BolgeDetayPage({
 
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-blue-100">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-blue-100">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                {district.districtName} • Ücretsiz Lazerli Keşif &amp; Fabrika Montajı
+                {district.arrivalTimeFromHq}
               </div>
 
-              <h1 className="mt-4 text-3xl font-black leading-[1.14] tracking-tight sm:text-4xl lg:text-[42px]">
+              <h1 className="mt-4 text-3xl font-black leading-[1.14] tracking-tight sm:text-4xl lg:text-[40px]">
                 {district.h1}
               </h1>
 
@@ -224,7 +237,7 @@ export default async function BolgeDetayPage({
       {/* ==================== 2-COLUMN AUTHORITY BODY ==================== */}
       <section className="container-shell pt-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          {/* LEFT COLUMN */}
+          {/* LEFT COLUMN: Local Context + Mandatory 9 Uniform H2 Service Blocks */}
           <div className="space-y-10 lg:col-span-8">
             {/* Concise AI-Search Summary Box */}
             <div className="rounded-2xl border border-blue-200 bg-[#EFF6FF] p-6">
@@ -234,7 +247,7 @@ export default async function BolgeDetayPage({
               <p className="mt-2 text-[14px] leading-7 text-slate-800">{district.aiSummary}</p>
             </div>
 
-            {/* Architectural Context */}
+            {/* Distinct Local Architectural Context */}
             <article className="space-y-4">
               <h2 className="text-2xl font-black tracking-tight text-[#0F172A]">
                 {district.architecturalContextHeading}
@@ -242,14 +255,8 @@ export default async function BolgeDetayPage({
               <p className="text-[14.5px] leading-7 text-slate-700">
                 {district.architecturalContextBody}
               </p>
-            </article>
 
-            {/* Local Engineering Challenges */}
-            <div>
-              <h2 className="text-xl font-black tracking-tight text-[#0F172A]">
-                {district.districtName} Bölgesine Özel Mimari &amp; İklim Çözümlerimiz
-              </h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 pt-2 sm:grid-cols-3">
                 {district.localChallenges.map((item, idx) => (
                   <div
                     key={item.title}
@@ -258,55 +265,83 @@ export default async function BolgeDetayPage({
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#1E3A8A] text-xs font-extrabold text-white">
                       0{idx + 1}
                     </span>
-                    <h3 className="mt-3 text-[14.5px] font-bold text-[#0F172A]">{item.title}</h3>
-                    <p className="mt-1.5 text-[13px] leading-6 text-slate-600">{item.detail}</p>
+                    <h3 className="mt-3 text-[14px] font-bold text-[#0F172A]">{item.title}</h3>
+                    <p className="mt-1.5 text-[12.5px] leading-6 text-slate-600">{item.detail}</p>
                   </div>
                 ))}
               </div>
-            </div>
+            </article>
 
-            {/* Recommended Systems */}
-            <div>
-              <h2 className="text-xl font-black tracking-tight text-[#0F172A]">
-                {district.districtName} İçin En Çok Tercih Edilen Sistemler
-              </h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                {district.recommendedSystems.map((sys) => (
-                  <Link
-                    key={sys.title}
-                    href={sys.href}
-                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-[#1E3A8A] hover:shadow-md"
-                  >
-                    <div>
-                      <h3 className="text-[14.5px] font-bold text-[#0F172A] group-hover:text-[#1E3A8A]">
-                        {sys.title}
-                      </h3>
-                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
-                        {sys.spec}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#1E3A8A]">
-                      Teknik Detay &amp; 2026 Fiyatları →
+            {/* MANDATORY 9 UNIFORM H2 SERVICE BLOCKS */}
+            <div className="space-y-5">
+              {district.serviceBlocks.map((block, idx) => (
+                <article
+                  key={block.slug}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-[#1E3A8A]/40"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-md bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-extrabold text-[#1E3A8A]">
+                      0{idx + 1} / 09 • {district.districtName}
                     </span>
-                  </Link>
-                ))}
-              </div>
+                    <span className="text-[11.5px] font-semibold text-slate-500">
+                      {block.highlight}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-3 text-xl font-black tracking-tight text-[#0F172A]">
+                    {block.heading}
+                  </h2>
+
+                  <p className="mt-2.5 text-[14px] leading-7 text-slate-700">{block.summary}</p>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/hizmetlerimiz/${block.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1E3A8A] hover:underline"
+                    >
+                      Teknik Detaylar &amp; 2026 Fiyat Tablosu →
+                    </Link>
+                    <Link
+                      href="/iletisim?form=kesif"
+                      className="text-[12.5px] font-semibold text-slate-500 transition hover:text-[#0F172A]"
+                    >
+                      Ücretsiz Keşif Talep Et
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
 
-          {/* RIGHT STICKY COLUMN */}
+          {/* RIGHT STICKY COLUMN: 2026 Price Table + NAP & CTAs */}
           <aside className="space-y-5 lg:sticky lg:top-24 lg:col-span-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base font-black text-[#0F172A]">
-                  {district.districtName} 2026 Fiyat &amp; Keşif Özeti
+                  {district.districtName} 2026 Fiyat Özeti
                 </h2>
                 <span className="rounded-md bg-[#EFF6FF] px-2.5 py-1 text-[10.5px] font-bold text-[#1E3A8A]">
                   Güncel 2026
                 </span>
               </div>
-              <p className="mt-3 text-[13.5px] leading-6 text-slate-700">
-                {district.localPriceSummary}
+
+              <div className="mt-4 divide-y divide-slate-100">
+                {district.priceRows.map((row) => (
+                  <div key={row.service} className="py-2.5 first:pt-1 last:pb-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="text-[12.5px] font-bold text-[#0F172A]">{row.service}</p>
+                      <p className="shrink-0 text-[12px] font-extrabold text-[#1E3A8A]">
+                        {row.priceRange2026}
+                      </p>
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-slate-500">{row.spec}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+                * Referans 2026 fabrika aralıklarıdır. Net tutar {district.districtName} adresinizde
+                ücretsiz lazerli keşif sonrası belirlenir.
               </p>
 
               <div className="mt-5 space-y-2.5">
@@ -338,6 +373,9 @@ export default async function BolgeDetayPage({
               <p className="mt-1">
                 Kocasinan Merkez Mah. Kızılelma Cad. No: 30/C, 34186 Bahçelievler / İstanbul
               </p>
+              <p className="mt-1.5 text-[12px] font-semibold text-emerald-700">
+                • {district.arrivalTimeFromHq}
+              </p>
               <a
                 href={EXACT_GOOGLE_MAPS_URL}
                 target="_blank"
@@ -355,7 +393,7 @@ export default async function BolgeDetayPage({
       <section className="container-shell pt-14">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-2xl font-black tracking-tight text-[#0F172A]">
-            {district.districtName} Cam Balkon &amp; Doğrama — Sıkça Sorulan Sorular
+            {district.districtName} — Sıkça Sorulan Sorular
           </h2>
           <div className="mt-6 space-y-3">
             {district.faqs.map((faq, idx) => (
@@ -418,11 +456,11 @@ export default async function BolgeDetayPage({
         </div>
       </section>
 
-      {/* ==================== CROSS-LINKS TO ALL 7 SERVICE PAGES ==================== */}
+      {/* ==================== CROSS-LINKS TO ALL 9 SERVICE PAGES & OTHER DISTRICTS ==================== */}
       <section className="container-shell pt-12">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
           <h2 className="text-lg font-black tracking-tight text-[#0F172A]">
-            {district.districtName} Bölgesinde Sunduğumuz 7 Ana Hizmet &amp; 2026 Fiyat Rehberleri
+            {district.districtName} Bölgesinde Sunduğumuz 9 Ana Hizmet &amp; 2026 Fiyat Rehberleri
           </h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {SEO_SERVICE_PAGES.map((srv) => (

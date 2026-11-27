@@ -564,6 +564,158 @@ export const SEO_SERVICE_PAGES: SeoServicePageData[] = [
       },
     ],
   },
+  {
+    slug: 'aluminyum-korkuluk-kupeste',
+    name: 'Alüminyum Korkuluk & Cam Küpeşte',
+    footerLabel: 'Alüminyum Korkuluk & Cam Küpeşte',
+    h1: 'Alüminyum Korkuluk & Cam Küpeşte Sistemleri — 2026 Fiyatları',
+    metaTitle: 'Alüminyum Korkuluk & Cam Küpeşte 2026 Fiyatları | Çelikpen',
+    metaDescription:
+      'İstanbul Avrupa Yakası 2026 alüminyum korkuluk, 8+8 lamine cam küpeşte, merdiven ve balkon korkuluğu fiyatları. Paslanmaz bağlantı, 10 yıl garanti, ücretsiz keşif.',
+    keywords: [
+      'alüminyum korkuluk',
+      'cam küpeşte',
+      'balkon korkuluğu fiyatları 2026',
+      'merdiven korkuluğu İstanbul',
+      'lamine cam korkuluk',
+      'teras cam küpeşte',
+    ],
+    heroImage: '/images/seo/hizmet-aluminyum-dograma.jpg',
+    heroImageAlt: 'Balkon ve teras için eloksallı alüminyum korkuluk ve temperli lamine cam küpeşte uygulaması — Çelikpen',
+    heroImageTitle: 'Alüminyum Korkuluk ve Cam Küpeşte Sistemleri 2026',
+    heroSubtitle:
+      'Balkon, teras, Fransız balkon ve merdivenler için yüksek taşıyıcı mukavemetli eloksallı alüminyum korkuluk ve 8+8 mm temperli lamine cam küpeşte çözümleri.',
+    aiSummary:
+      'Çelikpen alüminyum korkuluk ve cam küpeşte sistemleri, 2026 yılında eloksallı/antrasit alüminyum dikmeli, spider bağlantılı veya bazalı 8+8 mm lamine cam seçenekleriyle İstanbul Avrupa Yakası genelinde paslanmaz ankraj ve 10 yıl garantiyle üretilip monte edilir.',
+    videoUrl: '',
+    specs: [
+      { label: 'Cam Güvenliği', value: '5+5 mm veya 8+8 mm Temperli Lamine Şişecam' },
+      { label: 'Profil Malzeme', value: '6063 T5 Eloksallı / RAL 7016 Antrasit Alüminyum' },
+      { label: 'Bağlantı Elemanı', value: 'AISI 304 Paslanmaz Çelik Ankraj & Epoksi Dübel' },
+      { label: 'Küpeşte Yüksekliği', value: 'Yönetmeliğe Uygun 100 – 115 cm Standart' },
+      { label: 'Kullanım Alanı', value: 'Balkon, Teras, Merdiven, Fransız Balkon, Havuz Kenarı' },
+      { label: 'Garanti & Keşif', value: '10 Yıl Korozyon & Montaj Garantisi • Ücretsiz Keşif' },
+    ],
+    sections: [
+      {
+        heading: 'Alüminyum Korkuluk ve Bazalı Cam Küpeşte Seçenekleri',
+        paragraphs: [
+          'Modern konut, rezidans ve villa projelerinde manzarayı kesmeden maksimum düşme güvenliği sağlayan bazalı 8+8 mm temperli lamine cam küpeşte sistemleri, korozyona karşı tam dirençli alüminyum U-kanallarla zemine ankrajlanır. Lamine katmanı sayesinde olası şiddetli darbelerde cam dağılmadan yerinde kalır.',
+          'Ekonomik ve uzun ömürlü çözüm arayan apartman balkonları ve iç/dış merdivenlerde ise 3 veya 4 yatay emniyet çubuklu eloksallı, bronz veya RAL 7016 antrasit alüminyum korkuluk sistemleri boya ve bakım gerektirmeden yıllarca ilk günkü formunu korur.',
+        ],
+        subSections: [
+          {
+            heading: 'Deniz İklimine Dayanıklı Eloksal ve QUALICOAT Boya',
+            text: 'Sahil ilçelerindeki tuzlu nem ve yağış koşullarında paslanma ve kabarma yapmayan eloksal kaplama ile QUALICOAT sertifikalı elektrostatik toz boya kullanılır; tüm vidalar AISI 304 paslanmaz çeliktir.',
+          },
+          {
+            heading: 'Cam Balkon ve Giyotin Sistemleriyle Tam Uyum',
+            text: 'Mevcut veya yeni yapılacak cam balkon sistemlerinizle statik uyumlu korkuluk yüksekliği ve üst küpeşte profili seçilerek hem güvenlik hem de cephe estetiği tek elden tamamlanır.',
+          },
+        ],
+      },
+    ],
+    priceRows: [
+      { system: 'Alüminyum Yatay Çubuklu Korkuluk', spec: '3–4 Emniyet Çubuklu • Eloksal/Antrasit', priceRange2026: '2.150 – 2.950 ₺ / mtül' },
+      { system: 'Camlı Alüminyum Dikmeli Küpeşte', spec: '4+4 / 5+5 Lamine Cam + Alüminyum Dikme', priceRange2026: '3.400 – 4.650 ₺ / mtül' },
+      { system: 'Bazalı Panoramik Cam Küpeşte', spec: '8+8 Temperli Lamine • Dikmesiz Görünüm', priceRange2026: '5.200 – 6.900 ₺ / mtül' },
+      { system: 'Fransız Balkon Cam Korkuluk', spec: 'Spider / Profil Tutuculu Temperli Cam', priceRange2026: '3.800 – 5.100 ₺ / adet' },
+    ],
+    calculatorHref: '/fiyat-hesapla',
+    faqs: [
+      {
+        question: '2026 alüminyum korkuluk ve cam küpeşte fiyatları nasıl hesaplanır?',
+        answer:
+          'Korkuluk fiyatları genellikle metre tül (mtül) üzerinden hesaplanır. Yatay çubuklu alüminyum korkuluklar 2.150 ₺/mtül, bazalı 8+8 mm lamine cam küpeşteler ise 5.200 ₺/mtül başlangıç aralığındadır.',
+      },
+      {
+        question: 'Cam küpeşte çocuklu aileler ve yüksek katlar için güvenli midir?',
+        answer:
+          'Evet. Tüm cam küpeştelerde TSE standartlarına uygun temperli + lamine çift katmanlı güvenlik camı ve kimyasal epoksi ankrajlı paslanmaz bağlantılar kullanılır.',
+      },
+      {
+        question: 'Mevcut demir korkuluk sökülüp yerine alüminyum korkuluk takılabilir mi?',
+        answer:
+          'Evet. Paslanmış eski demir korkuluklar mermer ve parapet yapısına zarar vermeden sökülerek aynı gün içinde yeni alüminyum veya cam küpeşte montajı tamamlanır.',
+      },
+    ],
+  },
+  {
+    slug: 'dusakabin-sistemleri',
+    name: 'Temperli Cam Duşakabin Sistemleri',
+    footerLabel: 'Temperli Cam Duşakabin Sistemleri',
+    h1: 'Temperli Cam Duşakabin Sistemleri & 2026 Özel Ölçü Fiyatları',
+    metaTitle: 'Temperli Cam Duşakabin Sistemleri & 2026 Fiyatları | Çelikpen',
+    metaDescription:
+      'İstanbul Avrupa Yakası 2026 özel ölçü 6 mm ve 8 mm Şişecam temperli cam duşakabin, siyah/krom/gold profilli sürgülü ve menteşeli modeller. Ücretsiz ölçü ve montaj.',
+    keywords: [
+      'duşakabin',
+      'cam duşakabin fiyatları 2026',
+      'siyah profilli duşakabin',
+      '8 mm temperli duşakabin',
+      'özel ölçü duşakabin İstanbul',
+      'menteşeli cam duşakabin',
+    ],
+    heroImage: '/images/seo/hizmet-cam-balkon.jpg',
+    heroImageAlt: 'Banyo için 8 mm Şişecam temperli cam, siyah alüminyum profilli özel ölçü duşakabin uygulaması — Çelikpen',
+    heroImageTitle: 'Özel Ölçü Temperli Cam Duşakabin Sistemleri 2026',
+    heroSubtitle:
+      'Banyonuzun ölçüsüne milimetrik özel üretim 6 mm ve 8 mm Şişecam TSE temperli cam, su sızdırmaz mıknatıslı fitilli sürgülü, menteşeli ve walk-in duşakabin çözümleri.',
+    aiSummary:
+      'Çelikpen temperli cam duşakabin sistemleri, 2026 yılında 6 mm ve 8 mm Şişecam güvenlik camı, mat siyah/parlak krom/bronz eloksallı alüminyum profiller, paslanmaz pirinç rulmanlar ve kireç önleyici nano kaplama seçeneğiyle İstanbul Avrupa Yakası genelinde özel ölçü üretilip monte edilir.',
+    videoUrl: '',
+    specs: [
+      { label: 'Cam Kalınlığı', value: '6 mm ve 8 mm TSE EN 12150 Şişecam Temperli Cam' },
+      { label: 'Cam Seçenekleri', value: 'Şeffaf, Füme, Bronz, Kumlama Desenli & Nano Leke Tutmaz' },
+      { label: 'Profil Renkleri', value: 'Mat Siyah, Parlak Krom, Gold, Bronz & Antrasit' },
+      { label: 'Rulman & Menteşe', value: 'AISI 304 Paslanmaz Çelik / Pirinç Gövde' },
+      { label: 'Sızdırmazlık', value: 'Mıknatıslı Kapı Fitili + Antibakteriyel Suluk Contası' },
+      { label: 'Garanti & Ölçü', value: '5 Yıl Rulman & Profil Garantisi • Ücretsiz Lazer Ölçü' },
+    ],
+    sections: [
+      {
+        heading: 'Özel Ölçü Sürgülü, Menteşeli ve Walk-In Cam Duşakabin Çözümleri',
+        paragraphs: [
+          'Hazır standart duşakabinlerin aksine banyo duvarlarındaki gönye bozukluklarını ve seramik eğimlerini lazer metre ile ölçerek milimetrik özel üretim yapıyoruz. İki duvar arası niş, köşe girişli kare/dikdörtgen, oval ve tek cam sabit (walk-in) modellerde tam su sızdırmazlık sağlanır.',
+          '6 mm sürgülü sistemlerde çift bilyalı pirinç rulmanlar sessiz ve akıcı açılım sunarken, 8 mm menteşeli lüks serilerde çerçevesiz cam estetiği ve paslanmaz çelik duvar bağlantı elemanları banyonuza modern bir görünüm kazandırır.',
+        ],
+        subSections: [
+          {
+            heading: 'Nano Leke Tutmaz Kaplama ve Kolay Temizlik',
+            text: 'Opsiyonel ClearShield / Nano hidrofobik yüzey kaplaması su damlacıklarının cam üzerinde tutunmasını önler; kireç ve sabun kalıntısı oluşumunu %70 oranında azaltarak banyo temizliğini kolaylaştırır.',
+          },
+          {
+            heading: 'Teknesiz Zemin Üstü (Flat) Montaj ve Küf Önleyici Silikon',
+            text: 'Yeni nesil teknesiz seramik zeminli banyolarda su bariyer çıtası ve antibakteriyel anti-küf nötr silikon uygulaması ile su taşması ve kararma sorunları tamamen ortadan kaldırılır.',
+          },
+        ],
+      },
+    ],
+    priceRows: [
+      { system: '6 mm Temperli Sürgülü Duşakabin', spec: 'Krom / Siyah Profil • İki Duvar Arası', priceRange2026: '7.500 – 10.500 ₺' },
+      { system: '6 mm Köşe Girişli Cam Duşakabin', spec: 'Kare / Dikdörtgen • Çift Sürgülü', priceRange2026: '8.900 – 12.400 ₺' },
+      { system: '8 mm Menteşeli Lüks Duşakabin', spec: 'Paslanmaz Menteşe • Çerçevesiz Tasarım', priceRange2026: '13.500 – 19.500 ₺' },
+      { system: '8 mm Sabit Walk-In Duş Camı', spec: 'Gergi Kollu • Şeffaf / Füme Temperli', priceRange2026: '6.800 – 9.800 ₺' },
+    ],
+    calculatorHref: '/iletisim?form=kesif',
+    faqs: [
+      {
+        question: 'Özel ölçü cam duşakabin kaç günde teslim edilir?',
+        answer:
+          'Ücretsiz lazer ölçü alındıktan sonra 6 mm veya 8 mm Şişecam temperleme ve profil hazırlığı tamamlanarak 4–6 iş günü içinde temiz montaj yapılır.',
+      },
+      {
+        question: 'Siyah profilli duşakabin zamanla boya atar mı?',
+        answer:
+          'Hayır. Çelikpen duşakabin profilleri nemli banyo ortamına özel elektrostatik fırın boyalı veya eloksallı alüminyumdan üretilir; kabarma ve paslanma yapmaz.',
+      },
+      {
+        question: 'Duşakabin rulman ve fitil değişimi hizmeti veriyor musunuz?',
+        answer:
+          'Evet. Mevcut duşakabinlerinizdeki kırık tekerlek, sararmış suluk fitili ve mıknatıslı conta yenileme işlemlerini de teknik servisimizle yapıyoruz.',
+      },
+    ],
+  },
 ];
 
 export function getSeoServiceBySlug(slug: string): SeoServicePageData | undefined {

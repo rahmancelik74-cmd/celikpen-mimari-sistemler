@@ -172,6 +172,67 @@ const nextConfig = {
         destination: '/kurumsal/fuarlar-etkinlikler',
         permanent: true,
       },
+      // Eski /bolgeler/*-cam-balkon rotalarından temiz çok-hizmetli ilçe rotalarına 301 yönlendirmeleri.
+      {
+        source: '/bolgeler/bakirkoy-florya-yesilkoy-atakoy-cam-balkon',
+        destination: '/bolgeler/bakirkoy-florya-yesilkoy-atakoy',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/besiktas-etiler-levent-bebek-cam-balkon',
+        destination: '/bolgeler/besiktas-etiler-levent-bebek',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/sariyer-zekeriyakoy-tarabya-gokturk-cam-balkon',
+        destination: '/bolgeler/sariyer-zekeriyakoy-tarabya-gokturk',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/basaksehir-bahcesehir-cam-balkon',
+        destination: '/bolgeler/basaksehir-bahcesehir',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/beylikduzu-cam-balkon',
+        destination: '/bolgeler/beylikduzu',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/buyukcekmece-cam-balkon',
+        destination: '/bolgeler/buyukcekmece',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/sisli-cam-balkon',
+        destination: '/bolgeler/sisli',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/bahcelievler-cam-balkon',
+        destination: '/bolgeler/bahcelievler',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/kucukcekmece-cam-balkon',
+        destination: '/bolgeler/kucukcekmece',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/zeytinburnu-cam-balkon',
+        destination: '/bolgeler/zeytinburnu',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/kagithane-eyupsultan-cam-balkon',
+        destination: '/bolgeler/kagithane-eyupsultan',
+        permanent: true,
+      },
+      {
+        source: '/bolgeler/bagcilar-gungoren-cam-balkon',
+        destination: '/bolgeler/bagcilar-gungoren',
+        permanent: true,
+      },
     ];
   },
 };
