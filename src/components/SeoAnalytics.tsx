@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { ANALYTICS_CONFIG } from '../config/analytics.config';
-import { COOKIE_CHANGE_EVENT, readCookieConsent } from './CookieConsentBanner';
+import { COOKIE_CHANGE_EVENT, COOKIE_CONSENT_KEY, readCookieConsent } from './CookieConsentBanner';
 
 declare global {
   interface Window {
@@ -60,13 +60,11 @@ export function SeoAnalytics() {
   } = ANALYTICS_CONFIG;
 
   const [analyticsAllowed, setAnalyticsAllowed] = React.useState(false);
-  const [marketingAllowed, setMarketingAllowed] = React.useState(false);
 
   useEffect(() => {
     const sync = () => {
       const c = readCookieConsent();
       setAnalyticsAllowed(Boolean(c?.analytics));
-      setMarketingAllowed(Boolean(c?.marketing));
     };
     sync();
     window.addEventListener(COOKIE_CHANGE_EVENT, onChange);
@@ -74,6 +72,25 @@ export function SeoAnalytics() {
       sync();
     }
     return () => window.removeEventListener(COOKIE_CHANGE_EVENT, onChange);
+  }, []);
+
+  /* Consent Mode v2: çerez tercihi değiştiğinde Google etiketini anında güncelle */
+  useEffect(() => {
+    const syncConsent = () => {
+      if (typeof window.gtag !== 'function') return;
+      const consent = readCookieConsent();
+      const marketing = Boolean(consent?.marketing);
+      const analytics = Boolean(consent?.analytics);
+      window.gtag('consent', 'update', {
+        ad_storage: marketing ? 'granted' : 'denied',
+        ad_user_data: marketing ? 'granted' : 'denied',
+        ad_personalization: marketing ? 'granted' : 'denied',
+        analytics_storage: analytics ? 'granted' : 'denied',
+      });
+    };
+
+    window.addEventListener(COOKIE_CHANGE_EVENT, syncConsent);
+    return () => window.removeEventListener(COOKIE_CHANGE_EVENT, syncConsent);
   }, []);
 
   /* Sıfır gecikmeli (Zero-Latency) canlı ziyaretçi telemetri kaydı */
@@ -192,8 +209,6 @@ export function SeoAnalytics() {
   }, []);
 
   const ga4Enabled = analyticsAllowed && Boolean(gaMeasurementId);
-  const googleAdsEnabled = marketingAllowed && Boolean(GOOGLE_ADS_ID);
-  const googleTagEnabled = ga4Enabled || googleAdsEnabled;
 
   return (
     <>
@@ -203,35 +218,48 @@ export function SeoAnalytics() {
       {bingVerification ? <meta name="msvalidate.01" content={bingVerification} /> : null}
       {yandexVerification ? <meta name="yandex-verification" content={yandexVerification} /> : null}
 
-      {googleTagEnabled ? (
-        <Script
-          id="gtag-loader"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-          strategy="afterInteractive"
-        />
-      ) : null}
+      {/* Google Ads etiketi: Consent Mode v2 sayesinde her ziyaretçide algılanır,
+          reklam çerezleri ise pazarlama onayına kadar kapalı kalır. */}
+      <Script id="gtag-consent" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+          (function(){
+            var consent = null;
+            try {
+              consent = JSON.parse(window.localStorage.getItem('${COOKIE_CONSENT_KEY}') || 'null');
+            } catch (e) {}
+            var marketing = !!(consent && consent.marketing);
+            var analytics = !!(consent && consent.analytics);
+            window.gtag('consent', 'default', {
+              ad_storage: marketing ? 'granted' : 'denied',
+              ad_user_data: marketing ? 'granted' : 'denied',
+              ad_personalization: marketing ? 'granted' : 'denied',
+              analytics_storage: analytics ? 'granted' : 'denied',
+              wait_for_update: 500
+            });
+          })();
+          window.gtag('js', new Date());
+          window.gtag('config', '${GOOGLE_ADS_ID}');
+        `}
+      </Script>
+
+      <Script
+        id="gtag-loader"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+        strategy="afterInteractive"
+      />
 
       {ga4Enabled ? (
         <Script id="ga4-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
             window.gtag('config', '${gaMeasurementId}', {
               page_path: window.location.pathname,
               anonymize_ip: true
             });
-          `}
-        </Script>
-      ) : null}
-
-      {googleAdsEnabled ? (
-        <Script id="gads-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
-            window.gtag('config', '${GOOGLE_ADS_ID}');
           `}
         </Script>
       ) : null}
