@@ -38,14 +38,25 @@ const WAF_PATTERNS: RegExp[] = [
   /(?:^|[/\\])\.DS_Store$/i,
 ];
 
+/* Google Tag / Google Ads dönüşüm ölçümü için izinli kaynaklar */
+const GOOGLE_TAG_ORIGINS = [
+  'https://www.googletagmanager.com',
+  'https://www.google-analytics.com',
+  'https://googleads.g.doubleclick.net',
+  'https://www.googleadservices.com',
+  'https://www.google.com',
+  'https://google.com',
+  'https://td.doubleclick.net',
+].join(' ');
+
 const CSP_DIRECTIVES = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://s.ytimg.com https://www.googletagmanager.com https://www.google-analytics.com",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://s.ytimg.com ${GOOGLE_TAG_ORIGINS}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https: https://i.ytimg.com",
-  "connect-src 'self' https:",
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
+  `img-src 'self' data: blob: https: https://i.ytimg.com ${GOOGLE_TAG_ORIGINS}`,
+  `connect-src 'self' https: ${GOOGLE_TAG_ORIGINS}`,
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://td.doubleclick.net",
   "media-src 'self' https:",
   "object-src 'none'",
   "base-uri 'self'",

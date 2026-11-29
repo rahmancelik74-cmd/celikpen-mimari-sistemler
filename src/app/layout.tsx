@@ -71,6 +71,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="tr" className={poppins.variable}>
+      <head>
+        {/* Google Tag / Google Ads bağlantılarını erkenden ısıt */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net" />
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://www.googleadservices.com" />
+      </head>
       <body className="bg-white font-sans text-slate-800 antialiased">
         <CmsProvider>
           <PageTransitionBar />

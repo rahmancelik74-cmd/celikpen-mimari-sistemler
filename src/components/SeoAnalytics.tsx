@@ -13,6 +13,8 @@ declare global {
   }
 }
 
+const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-18541324717';
+
 const ADS_CONVERSION_EVENTS = ['whatsapp_click', 'phone_call_click'];
 const SESSION_FLAG_KEY = 'celikpen_visitor_session_v1';
 const LOCAL_TELEMETRY_KEY = 'celikpen_visitor_telemetry_v1';
@@ -29,13 +31,13 @@ export function pushSeoEvent(eventName: string, payload: Record<string, unknown>
 
   if (
     ADS_CONVERSION_EVENTS.includes(eventName) &&
-    ANALYTICS_CONFIG.googleAdsId &&
+    GOOGLE_ADS_ID &&
     ANALYTICS_CONFIG.googleAdsConversionLabel &&
     readCookieConsent()?.marketing &&
     typeof window.gtag === 'function'
   ) {
     window.gtag('event', 'conversion', {
-      send_to: `${ANALYTICS_CONFIG.googleAdsId}/${ANALYTICS_CONFIG.googleAdsConversionLabel}`,
+      send_to: `${GOOGLE_ADS_ID}/${ANALYTICS_CONFIG.googleAdsConversionLabel}`,
     });
   }
 
@@ -53,7 +55,6 @@ export function SeoAnalytics() {
     googleSiteVerification,
     gaMeasurementId,
     gtmContainerId,
-    googleAdsId,
     bingVerification,
     yandexVerification,
   } = ANALYTICS_CONFIG;
@@ -171,6 +172,29 @@ export function SeoAnalytics() {
     return () => document.removeEventListener('click', handleDocumentClick);
   }, []);
 
+  /* Google Ads canlı etkileşim sinyali: telefon ve WhatsApp tıklamaları */
+  useEffect(() => {
+    const handleLeadClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || typeof window.gtag !== 'function') return;
+
+      const anchor = target.closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me"]');
+      if (!anchor) return;
+
+      window.gtag('event', 'contact_click', {
+        event_category: 'lead',
+        event_label: anchor.getAttribute('href') || '',
+      });
+    };
+
+    document.addEventListener('click', handleLeadClick, { passive: true });
+    return () => document.removeEventListener('click', handleLeadClick);
+  }, []);
+
+  const ga4Enabled = analyticsAllowed && Boolean(gaMeasurementId);
+  const googleAdsEnabled = marketingAllowed && Boolean(GOOGLE_ADS_ID);
+  const googleTagEnabled = ga4Enabled || googleAdsEnabled;
+
   return (
     <>
       {googleSiteVerification ? (
@@ -179,40 +203,37 @@ export function SeoAnalytics() {
       {bingVerification ? <meta name="msvalidate.01" content={bingVerification} /> : null}
       {yandexVerification ? <meta name="yandex-verification" content={yandexVerification} /> : null}
 
-      {analyticsAllowed && gaMeasurementId ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              window.gtag = gtag;
-              gtag('js', new Date());
-              gtag('config', '${gaMeasurementId}', {
-                page_path: window.location.pathname,
-                anonymize_ip: true
-              });
-            `}
-          </Script>
-        </>
+      {googleTagEnabled ? (
+        <Script
+          id="gtag-loader"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+          strategy="afterInteractive"
+        />
       ) : null}
 
-      {marketingAllowed && googleAdsId ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="gads-init" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
-              window.gtag = window.gtag || function(){dataLayer.push(arguments);};
-              gtag('js', new Date());
-              gtag('config', '${googleAdsId}');`}
-          </Script>
-        </>
+      {ga4Enabled ? (
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', '${gaMeasurementId}', {
+              page_path: window.location.pathname,
+              anonymize_ip: true
+            });
+          `}
+        </Script>
+      ) : null}
+
+      {googleAdsEnabled ? (
+        <Script id="gads-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', '${GOOGLE_ADS_ID}');
+          `}
+        </Script>
       ) : null}
 
       {analyticsAllowed && gtmContainerId ? (
