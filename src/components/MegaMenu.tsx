@@ -246,9 +246,13 @@ export function MegaMenu() {
             </span>
             <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
             <a
-              href={settings.instagramUrl || 'https://www.instagram.com/celikpen'}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={settings.instagramUrl}
+              target={settings.instagramUrl === '#' ? undefined : '_blank'}
+              rel={settings.instagramUrl === '#' ? undefined : 'noopener noreferrer'}
+              aria-disabled={settings.instagramUrl === '#' || undefined}
+              onClick={(event) => {
+                if (settings.instagramUrl === '#') event.preventDefault();
+              }}
               aria-label="Çelikpen Instagram"
               className="relative flex h-7 w-7 items-center justify-center text-white/80 transition-colors before:absolute before:-inset-2 before:content-[''] hover:text-white"
             >

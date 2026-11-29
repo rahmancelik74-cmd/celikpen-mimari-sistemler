@@ -587,11 +587,16 @@ export function normalizeCmsData(raw: Partial<CmsStoreData> | null | undefined):
     ? raw.deletedBlogSlugs
     : DEFAULT_CMS_DATA.deletedBlogSlugs || [];
 
+  const instagramUrl = raw.siteSettings?.instagramUrl?.trim();
+
   return {
     updatedAt: raw.updatedAt || DEFAULT_CMS_DATA.updatedAt,
     siteSettings: {
       ...DEFAULT_CMS_DATA.siteSettings,
       ...(raw.siteSettings || {}),
+      instagramUrl: !instagramUrl || instagramUrl === 'https://www.instagram.com/celikpen'
+        ? DEFAULT_CMS_DATA.siteSettings.instagramUrl
+        : instagramUrl,
     },
     smtpSettings: {
       ...DEFAULT_CMS_DATA.smtpSettings,

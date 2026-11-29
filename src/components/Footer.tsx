@@ -65,7 +65,7 @@ export function Footer() {
   const socialItems = [
     {
       label: 'Instagram',
-      href: settings.instagramUrl || 'https://www.instagram.com/celikpen',
+      href: settings.instagramUrl,
       icon: <IconInstagram />,
     },
     {
@@ -109,6 +109,10 @@ export function Footer() {
                 <a
                   key={social.label}
                   href={social.href}
+                  aria-disabled={social.href === '#' || undefined}
+                  onClick={(event) => {
+                    if (social.href === '#') event.preventDefault();
+                  }}
                   target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={`Çelikpen ${social.label}`}

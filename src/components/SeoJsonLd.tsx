@@ -57,7 +57,6 @@ const AREA_SERVED = [
 ];
 
 const SAME_AS_PROFILES = [
-  'https://www.instagram.com/celikpen',
   GOOGLE_MAPS_REVIEW_URL,
   'https://www.winsa.com.tr/',
   'https://www.albertgenau.com/',
